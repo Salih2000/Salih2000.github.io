@@ -225,17 +225,6 @@
       "endDate": "2025-12-01"
     },
     {
-      "name": "AYDEM Enerji: maintenance, support and SAS consulting",
-      "summary": "Since the sales pricing automation went live, have continued providing maintenance, technical support and SAS consulting to keep the system running smoothly.",
-      "highlights": [
-        "Provide maintenance and technical support for the live pricing automation and its underlying SAS workflows.",
-        "Advise business units and sales teams on SAS technical needs and evolving requirements."
-      ],
-      "keywords": ["SAS", "SQL", "Maintenance & Support", "SAS Consulting"],
-      "short": "Since the sales pricing automation went live, continue providing maintenance, technical support and SAS consulting.",
-      "startDate": "2024-11-01"
-    },
-    {
       "name": "HepsiPay: Vertica migration and platform upgrade",
       "summary": "Helped move open-source analytics processes to Vertica and upgrade the Spark, Jupyter and Airflow environments.",
       "highlights": [
@@ -246,6 +235,17 @@
       "short": "Moved analytics processes to Vertica and upgraded the Spark and Airflow environments, revising and testing the DAGs.",
       "startDate": "2024-11-01",
       "endDate": "2024-12-01"
+    },
+    {
+      "name": "AYDEM Enerji: maintenance, support and SAS consulting",
+      "summary": "Since the sales pricing automation went live, have continued providing maintenance, technical support and SAS consulting to keep the system running smoothly.",
+      "highlights": [
+        "Provide maintenance and technical support for the live pricing automation and its underlying SAS workflows.",
+        "Advise business units and sales teams on SAS technical needs and evolving requirements."
+      ],
+      "keywords": ["SAS", "SQL", "Maintenance & Support", "SAS Consulting"],
+      "short": "Since the sales pricing automation went live, continue providing maintenance, technical support and SAS consulting.",
+      "startDate": "2024-11-01"
     },
     {
       "name": "salihkilic.net: personal website and blog",
@@ -295,11 +295,12 @@
         "Yves Rocher France: SAS Viya 4 migration",
         "Türk Telekom: SAS Viya 4 optimization and consulting",
         "Türk Telekom: SAS Viya 3.5 to SAS Viya 4 transformation",
-        "AYDEM Enerji: maintenance, support and SAS consulting",
         "HepsiPay: Vertica migration and platform upgrade",
+        "AYDEM Enerji: maintenance, support and SAS consulting",
         "AYDEM Enerji: sales pricing automation",
         "Enerjisa: SAS 9.4 to SAS Viya modernization"
       ]
-    }
+    },
+    "personalProjects": ["salihkilic.net: personal website and blog", "Versus Stock: a decision support system for stock investing"]
   }
 }

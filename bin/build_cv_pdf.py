@@ -10,6 +10,10 @@ One source per language (assets/json/resume_<lang>.json) gives two files per lan
 section headings, one date format and a tagged PDF, so that applicant tracking systems can
 read the file in order.
 
+Client projects were all done in the current job, so in both CVs they sit under that job
+rather than in a section of their own; only the projects named in meta.personalProjects get a
+section ("Personal Projects"), and only in the full CV.
+
 The one-page CV uses meta.short in the JSON file (its own summary and the list of projects
 to show) and the "short" sentence of each of those projects.
 
@@ -18,8 +22,10 @@ Requires:  pip install playwright pypdf  &&  playwright install chromium
 Usage:
     python bin/build_cv_pdf.py                                   # both languages, both variants
     python bin/build_cv_pdf.py --lang tr-tur --variant short
-    python bin/build_cv_pdf.py --phone "+90 5xx xxx xx xx" --out-dir ../cv-private
-        # a private copy with a phone number; the public files never carry one
+    python bin/build_cv_pdf.py --phone "+90 5xx xxx xxxx" --out-dir ../cv-private
+        # a private copy with a phone number; the public files never carry one. Group the digits
+        # 3-3-4 after the country code: simple resume parsers miss "+90 5xx xxx xx xx", and
+        # store wrong digits when the number has no spaces at all.
 """
 
 from __future__ import annotations
@@ -42,7 +48,7 @@ LABELS = {
         "skills": "Skills",
         "experience": "Experience",
         "projects": "Projects",
-        "selected_projects": "Selected Projects",
+        "personal_projects": "Personal Projects",
         "education": "Education",
         "certificates": "Certifications",
         "languages": "Languages",
@@ -57,7 +63,7 @@ LABELS = {
         "skills": "Yetkinlikler",
         "experience": "Deneyim",
         "projects": "Projeler",
-        "selected_projects": "Seçilmiş Projeler",
+        "personal_projects": "Kişisel Projeler",
         "education": "Eğitim",
         "certificates": "Sertifikalar",
         "languages": "Diller",
@@ -91,11 +97,17 @@ p { margin: 0 0 0.3rem; }
 ul { margin: 0.15rem 0 0.35rem; padding-left: 0.45rem; list-style: none; }
 li { margin: 0 0 0.12rem; padding-left: 0.9rem; text-indent: -0.9rem; }
 .dot { display: inline-block; width: 0.9rem; text-indent: 0; }
+/* Full CV: a client project is a bullet of the current job, with its own bullets indented under it. The project
+   may run on to the next page (otherwise a long one leaves a gap at the foot of the page), but its title line
+   stays with its first bullet. */
+li ul { margin: 0.08rem 0 0.2rem; padding-left: 0.9rem; }
+li.project { margin-top: 0.35rem; break-inside: auto; page-break-inside: auto; }
+/* A project of four bullets or fewer is not split: its last bullets would sit alone at the top of a page. */
+li.project.keep { break-inside: avoid; page-break-inside: avoid; }
+.project-title { break-after: avoid; page-break-after: avoid; }
 a { color: inherit; text-decoration: none; }
-/* Short CV: the dates sit at the right end of the job title line. */
-.title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; break-after: avoid; page-break-after: avoid; }
-.title-row h3 { margin-bottom: 0.05rem; }
-.title-row .dates { white-space: nowrap; }
+/* A hyphenated word ("mobile-friendly") never breaks at its hyphen; see keep_hyphens(). */
+.nobr { white-space: nowrap; }
 """
 
 # "base" is the starting type size in points. When the result has more pages than "max_pages",
@@ -130,10 +142,38 @@ def item(content_html: str) -> str:
     return f'<li><span class="dot">•</span>{content_html}</li>'
 
 
+HYPHEN_CORE = re.compile(r"(\w)-(\w)")
+
+
+def keep_hyphens(text_html: str) -> str:
+    """Keeps a hyphenated word ("mobile-friendly") from breaking at its hyphen: when a line ends in "-", some text
+    extractors join the two halves ("mobilefriendly") or put U+FFFE in between. Only the letter-hyphen-letter core
+    goes in the nowrap span: a span that starts or ends next to a space makes OpenResume glue the neighbouring words
+    ("afull-timeoffer")."""
+    return HYPHEN_CORE.sub(r'<span class="nobr">\1-\2</span>', text_html)
+
+
 def bullets(items: list[str]) -> str:
     if not items:
         return ""
-    return "<ul>" + "".join(item(esc(x)) for x in items) + "</ul>"
+    return "<ul>" + "".join(item(keep_hyphens(esc(x))) for x in items) + "</ul>"
+
+
+def client_projects(projects: list[dict], labels: dict) -> str:
+    """Bullets for the current job in the full CV: one per client project (client, title and dates in bold), with
+    the project's summary, highlights and technologies as bullets under it. Every line is a bullet, so parsers keep
+    all of it in the job's description instead of starting a new job at the project title. The dates are inside the
+    bold: when the bold ends just before " (dates)", OpenResume drops the space ("transformation(08/2026")."""
+    out = []
+    for project in projects:
+        dates = period(project, labels)
+        title = f"<b>{esc(project['name'])}" + (f" ({esc(dates)})" if dates else "") + "</b>"
+        lines = ([project["summary"]] if project.get("summary") else []) + (project.get("highlights") or [])
+        if project.get("keywords"):
+            lines.append(f"{labels['technologies']}: {', '.join(project['keywords'])}")
+        classes = "project keep" if len(lines) <= 4 else "project"
+        out.append(f'<li class="{classes}"><div class="project-title"><span class="dot">•</span>{title}</div>{bullets(lines)}</li>')
+    return "".join(out)
 
 
 def bare(url: str) -> str:
@@ -167,28 +207,19 @@ def skills_block(cv: dict, labels: dict) -> str:
     return f"<h2>{esc(labels['skills'])}</h2>{rows}"
 
 
-def work_entry(job: dict, labels: dict, with_details: bool) -> str:
+def work_entry(job: dict, labels: dict, bullets_html: str) -> str:
     # Title, company and dates on lines of their own: resume parsers split fields by line, and a company and a date
-    # range on one line ("Company | 04/2024 - Present") are read as one company name with no dates.
+    # range on one line ("Company | 04/2024 - Present") are read as one company name with no dates. Dates at the
+    # right end of the title line are no better: pdfminer, and the tools built on it, read them after the whole left
+    # column, under the next heading.
     place = ", ".join(x for x in (job.get("name"), job.get("location")) if x)
     dates = period(job, labels)
-    if not with_details:
-        # Short CV, no bullets under the job: parsers then read only the first two lines as the job's details,
-        # so title and dates share the first line (as separate pieces of text) and the company is the second.
-        dates_html = f'<span class="dates">{esc(dates)}</span>' if dates else ""
-        out = [f'<div class="entry"><div class="title-row"><h3>{esc(job.get("position", ""))}</h3>{dates_html}</div>']
-        if place:
-            out.append(f'<p class="meta">{esc(place)}</p>')
-        out.append("</div>")
-        return "".join(out)
     out = [f'<div class="entry"><h3>{esc(job.get("position", ""))}</h3>']
     if place:
         out.append(f'<p class="meta">{esc(place)}</p>')
     if dates:
         out.append(f'<p class="meta">{esc(dates)}</p>')
-    if with_details:
-        # The summary is the first bullet: parsers take the description to start at the first bullet.
-        out.append(bullets(([job["summary"]] if job.get("summary") else []) + (job.get("highlights") or [])))
+    out.append(bullets_html)
     out.append("</div>")
     return "".join(out)
 
@@ -223,18 +254,31 @@ def body_long(cv: dict, labels: dict, phone: str | None) -> str:
     out = [header(cv, labels, phone)]
     out.append(f"<h2>{esc(labels['summary'])}</h2><p>{esc(cv['basics'].get('summary', ''))}</p>")
     out.append(skills_block(cv, labels))
+    personal = set((cv.get("meta") or {}).get("personalProjects") or [])
+    projects = cv.get("projects") or []
+    client = [project for project in projects if project["name"] not in personal]
+    own = [project for project in projects if project["name"] in personal]
     out.append(f"<h2>{esc(labels['experience'])}</h2>")
-    out.extend(work_entry(job, labels, with_details=True) for job in cv.get("work") or [])
-    out.append(f"<h2>{esc(labels['projects'])}</h2>")
-    for project in cv.get("projects") or []:
+    for index, job in enumerate(cv.get("work") or []):
+        # The summary is the first bullet: parsers take the description to start at the first bullet.
+        lines = ([job["summary"]] if job.get("summary") else []) + (job.get("highlights") or [])
+        if index == 0 and client:
+            # The first job is the current one, where all the client projects were done.
+            out.append(work_entry(job, labels, "<ul>" + "".join(item(esc(x)) for x in lines) + client_projects(client, labels) + "</ul>"))
+        else:
+            out.append(work_entry(job, labels, bullets(lines)))
+    if own:
+        out.append(f"<h2>{esc(labels['personal_projects'])}</h2>")
+    for project in own:
         block = [f'<div class="entry"><h3>{esc(project["name"])}</h3>']
         dates = period(project, labels)
         if dates:
             block.append(f'<p class="meta">{esc(dates)}</p>')
-        block.append(bullets(([project["summary"]] if project.get("summary") else []) + (project.get("highlights") or [])))
+        lines = ([project["summary"]] if project.get("summary") else []) + (project.get("highlights") or [])
         if project.get("keywords"):
-            # Plain, not bold: parsers take a bold line inside a project for the title of the next one.
-            block.append(f"<p>{esc(labels['technologies'])}: {esc(', '.join(project['keywords']))}</p>")
+            # A bullet, not a plain line: some parsers take a plain "Technologies:" line for a Skills heading.
+            lines.append(f"{labels['technologies']}: {', '.join(project['keywords'])}")
+        block.append(bullets(lines))
         block.append("</div>")
         out.append("".join(block))
     out.append(tail_sections(cv, labels, compact=False))
@@ -249,13 +293,22 @@ def body_short(cv: dict, labels: dict, phone: str | None) -> str:
     out.append(f"<h2>{esc(labels['summary'])}</h2><p>{esc(short.get('summary') or cv['basics'].get('summary', ''))}</p>")
     out.append(skills_block(cv, labels))
     out.append(f"<h2>{esc(labels['experience'])}</h2>")
-    out.extend(work_entry(job, labels, with_details=False) for job in cv.get("work") or [])
-    out.append(f"<h2>{esc(labels['selected_projects'])}</h2><ul>")
-    for project in chosen:
-        dates = period(project, labels)
-        title = f"{project['name']} ({dates})" if dates else project["name"]
-        out.append(item(f"<b>{esc(title)}.</b> {esc(project.get('short') or project.get('summary', ''))}"))
-    out.append("</ul>")
+    for index, job in enumerate(cv.get("work") or []):
+        if index == 0:
+            # The first job is the current one, where all the selected client projects were done: each is a bullet,
+            # client and dates first. As a section of their own they left the job with no description in parsers,
+            # and readers could not tell the clients were served from this job.
+            # The client, project and dates are bold so a reader finds the clients at a glance; the colon is inside
+            # the bold, which parsers read cleanly (a bold run ending next to a space can glue words).
+            items = []
+            for project in chosen:
+                dates = period(project, labels)
+                title = f"{project['name']} ({dates})" if dates else project["name"]
+                text = project.get("short") or project.get("summary", "")
+                items.append(item(f"<b>{keep_hyphens(esc(title))}:</b> {keep_hyphens(esc(text))}"))
+            out.append(work_entry(job, labels, "<ul>" + "".join(items) + "</ul>"))
+        else:
+            out.append(work_entry(job, labels, bullets([job["summary"]] if job.get("summary") else [])))
     out.append(tail_sections(cv, labels, compact=True))
     return "".join(out)
 

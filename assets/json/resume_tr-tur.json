@@ -225,17 +225,6 @@
       "endDate": "2025-12-01"
     },
     {
-      "name": "AYDEM Enerji: bakım, destek ve SAS danışmanlığı",
-      "summary": "Satış fiyatlandırma otomasyonunun canlıya alınmasının ardından sistemin sürekliliği için bakım, teknik destek ve SAS danışmanlığı çalışmalarımı sürdürüyorum.",
-      "highlights": [
-        "Canlıdaki fiyatlandırma otomasyonu ve SAS süreçlerine bakım ve teknik destek veriyorum.",
-        "İş birimlerinden ve satış ekiplerinden gelen yeni ihtiyaçlarda SAS tarafında teknik danışmanlık sağlıyorum."
-      ],
-      "keywords": ["SAS", "SQL", "Bakım ve Destek", "SAS Danışmanlığı"],
-      "short": "Satış fiyatlandırma otomasyonunun canlıya alınmasının ardından sistemin sürekliliği için bakım, teknik destek ve SAS danışmanlığı vermeye devam ediyorum.",
-      "startDate": "2024-11-01"
-    },
-    {
       "name": "HepsiPay: Vertica geçişi ve platform yükseltmesi",
       "summary": "Açık kaynak analitik süreçlerinin Vertica'ya taşınmasında ve Spark, Jupyter ile Airflow ortamlarının yükseltilmesinde görev aldım.",
       "highlights": [
@@ -246,6 +235,17 @@
       "short": "Analitik süreçleri Vertica'ya taşıdım; Spark ve Airflow ortamlarının yükseltilmesinde DAG'leri gözden geçirip test ettim.",
       "startDate": "2024-11-01",
       "endDate": "2024-12-01"
+    },
+    {
+      "name": "AYDEM Enerji: bakım, destek ve SAS danışmanlığı",
+      "summary": "Satış fiyatlandırma otomasyonunun canlıya alınmasının ardından sistemin sürekliliği için bakım, teknik destek ve SAS danışmanlığı çalışmalarımı sürdürüyorum.",
+      "highlights": [
+        "Canlıdaki fiyatlandırma otomasyonu ve SAS süreçlerine bakım ve teknik destek veriyorum.",
+        "İş birimlerinden ve satış ekiplerinden gelen yeni ihtiyaçlarda SAS tarafında teknik danışmanlık sağlıyorum."
+      ],
+      "keywords": ["SAS", "SQL", "Bakım ve Destek", "SAS Danışmanlığı"],
+      "short": "Satış fiyatlandırma otomasyonunun canlıya alınmasının ardından sistemin sürekliliği için bakım, teknik destek ve SAS danışmanlığı vermeye devam ediyorum.",
+      "startDate": "2024-11-01"
     },
     {
       "name": "salihkilic.net: kişisel site ve blog",
@@ -295,11 +295,12 @@
         "Yves Rocher France: SAS Viya 4 geçişi",
         "Türk Telekom: SAS Viya 4 optimizasyon ve danışmanlık",
         "Türk Telekom: SAS Viya 3.5'ten SAS Viya 4'e dönüşüm",
-        "AYDEM Enerji: bakım, destek ve SAS danışmanlığı",
         "HepsiPay: Vertica geçişi ve platform yükseltmesi",
+        "AYDEM Enerji: bakım, destek ve SAS danışmanlığı",
         "AYDEM Enerji: satış fiyatlandırma otomasyonu",
         "Enerjisa: SAS 9.4'ten SAS Viya'ya modernizasyon"
       ]
-    }
+    },
+    "personalProjects": ["salihkilic.net: kişisel site ve blog", "Versus Stock: borsa yatırımları için karar destek sistemi"]
   }
 }
