@@ -11,6 +11,7 @@ away_notice:
   label: Notice
   ok: OK
   close: Close
+  share_image: https://salihkilic.net/assets/img/2026-12-01-away-card-en.png
   text: "To my friends, colleagues, partners and allies: I'll be away from 5 to 31 December (05.12.2026 – 31.12.2026), doing my military service. I won't have internet access during that time, and only limited access to my phone. I'll be back in the first week of January. See you soon!"
 
 profile:

@@ -11,6 +11,7 @@ away_notice:
   label: Duyuru
   ok: Tamam
   close: Kapat
+  share_image: https://salihkilic.net/assets/img/2026-12-01-away-card-tr.png
   text: "Dostlarıma, iş arkadaşlarıma, ortaklarıma ve müttefiklerime: 5–31 Aralık (05.12.2026 – 31.12.2026) arasında bedelli askerlik hizmetimi yapıyor olacağım. Bu süreçte internet erişimim olmayacak, telefona da ancak sınırlı erişebileceğim. Ocak ayının ilk haftası itibarıyla döneceğim. Görüşmek üzere!"
 
 profile:

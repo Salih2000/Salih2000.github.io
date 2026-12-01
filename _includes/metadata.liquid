@@ -123,6 +123,25 @@
   {% assign is_blog_post = true %}
 {% endif %}
 
+{% comment %}
+  The link preview image and the card size that goes with it. While the home page's away notice runs
+  (_includes/away_notice.liquid), the notice's `share_image` is the preview image; a build on or after the notice's
+  `until` day goes back to the usual one. The structured data further down keeps the usual image throughout.
+{% endcomment %}
+{% assign share_image = page.og_image | default: site.og_image %}
+{% assign share_card = 'summary' %}
+{% if page.og_image %}
+  {% assign share_card = 'summary_large_image' %}
+{% endif %}
+{% if page.away_notice.share_image %}
+  {% assign away_now = site.time | date: '%s' | plus: 0 %}
+  {% assign away_until = page.away_notice.until | date: '%s' | plus: 0 %}
+  {% if away_now < away_until %}
+    {% assign share_image = page.away_notice.share_image %}
+    {% assign share_card = 'summary_large_image' %}
+  {% endif %}
+{% endif %}
+
 {% if site.serve_og_meta %}
   <!-- OpenGraph -->
   <meta property="og:site_name" content="{{ title }}">
@@ -133,8 +152,8 @@
   >
   <meta property="og:url" content="{{ canonical_url }}">
   <meta property="og:description" content="{{ description }}">
-  {% if page.og_image or site.og_image %}
-    <meta property="og:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
+  {% if share_image %}
+    <meta property="og:image" content="{{ share_image }}">
   {% endif %}
   <meta property="og:locale" content="{{ page_og_locale }}">
   {% for l in site.languages %}
@@ -144,14 +163,14 @@
   {% endfor %}
 
   <!-- Twitter card -->
-  <meta name="twitter:card" content="{% if page.og_image %}summary_large_image{% else %}summary{% endif %}">
+  <meta name="twitter:card" content="{{ share_card }}">
   <meta
     name="twitter:title"
     content="{% if page.seo_title %}{{ page.seo_title }}{% elsif page.url == '/' and site_tagline %}{{ title }} | {{ site_tagline }}{% elsif page.title %}{{ page_title }}{% else %}{{ title }}{% endif %}"
   >
   <meta name="twitter:description" content="{{ description }}">
-  {% if page.og_image or site.og_image %}
-    <meta name="twitter:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
+  {% if share_image %}
+    <meta name="twitter:image" content="{{ share_image }}">
   {% endif %}
   {% if site.x_username %}
     <meta name="twitter:site" content="@{{ site.x_username }}">

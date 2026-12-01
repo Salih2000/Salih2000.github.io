@@ -17,6 +17,9 @@
   drawn before the body's fill, so the body and its near limbs read as one outlined shape.
   The styles are kept in this file so the whole notice can be removed in one go: delete this file, its include in
   the layout and the `away_notice` block in _pages/*/about.md.
+
+  The block's `share_image` (a still of the soldier, assets/img/2026-12-01-away-card-*.png) is the home page's link
+  preview image while the notice runs; _includes/metadata.liquid reads it. Remove the two images with the notice.
 {%- endcomment -%}
 {% assign away = include.notice %}
 {% assign away_now = site.time | date: '%s' | plus: 0 %}
