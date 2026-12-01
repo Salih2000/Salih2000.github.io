@@ -5,6 +5,14 @@ title: Hakkımda
 permalink: /
 subtitle: "Merhaba,"
 
+# Temporary pop-up notice on the home page (_includes/away_notice.liquid). `until` is the first day it is gone.
+away_notice:
+  until: 2027-01-08
+  label: Duyuru
+  ok: Tamam
+  close: Kapat
+  text: "Dostlarıma, iş arkadaşlarıma, ortaklarıma ve müttefiklerime: 5–31 Aralık (05.12.2026 – 31.12.2026) arasında bedelli askerlik hizmetimi yapıyor olacağım. Bu süreçte internet erişimim olmayacak, telefona da ancak sınırlı erişebileceğim. Ocak ayının ilk haftası itibarıyla döneceğim."
+
 profile:
   align: right
   image: prof_pic.jpg

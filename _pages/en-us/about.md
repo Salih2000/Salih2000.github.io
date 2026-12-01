@@ -5,6 +5,14 @@ title: About
 permalink: /
 subtitle: "Hello There,"
 
+# Temporary pop-up notice on the home page (_includes/away_notice.liquid). `until` is the first day it is gone.
+away_notice:
+  until: 2027-01-08
+  label: Notice
+  ok: OK
+  close: Close
+  text: "To my friends, colleagues, partners and allies: I'll be away from 5 to 31 December (05.12.2026 – 31.12.2026), doing my military service. I won't have internet access during that time, and only limited access to my phone. I'll be back in the first week of January."
+
 profile:
   align: right
   image: prof_pic.jpg

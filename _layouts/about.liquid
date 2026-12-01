@@ -241,6 +241,9 @@ layout: default
   </header>
 
   <article>
+    {% if page.away_notice %}
+      {% include away_notice.liquid notice=page.away_notice %}
+    {% endif %}
     {% if page.profile %}
       <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
         {% if page.profile.image %}
