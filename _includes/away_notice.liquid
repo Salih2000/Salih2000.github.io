@@ -14,7 +14,8 @@
   The crawling soldier is drawn here (no outside image or GIF), seen from the side and a little above, so the near
   arm and leg sit lower in the picture than the far ones. Each limb is a path that moves between two poses: near arm
   reaching with the far leg drawn up, then the other way round. Every outline (class away-o) that joins the body is
-  drawn before the body's fill, so the body and its near limbs read as one outlined shape.
+  drawn before the body's fill, so the body and its near limbs read as one outlined shape. The flag is a patch on the
+  upper sleeve of the near arm, where a uniform carries it: it moves and turns with the upper arm.
   The styles are kept in this file so the whole notice can be removed in one go: delete this file, its include in
   the layout and the `away_notice` block in _pages/*/about.md.
 
@@ -28,90 +29,96 @@
   {% capture away_soldier %}
     <div class="away-lane" aria-hidden="true">
       <div class="away-track">
-        <svg class="away-soldier" viewBox="1 7 111 45" width="173" height="70" focusable="false">
-            <ellipse class="away-shadow" cx="57" cy="47.4" rx="52" ry="3.2" />
+        <svg class="away-soldier" viewBox="8 6 85 48" width="128" height="72" focusable="false">
+            <ellipse class="away-shadow" cx="51" cy="47.8" rx="40" ry="3.2" />
             <g>
               <animateTransform attributeName="transform" type="translate" dur="0.9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="0 0;0 0.5;0 0" />
-              <path class="away-o" stroke-width="9.4" d="M45 29L54 28.5L45 29.5">
-                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M45 29L54 28.5L45 29.5;M45 29L29 31L15.5 32.3;M45 29L54 28.5L45 29.5" />
+              <path class="away-o" stroke-width="10" d="M41 29.5L48.5 29.5L42 30.5">
+                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M41 29.5L48.5 29.5L42 30.5;M41 29.5L30 31.5L20.5 32.8;M41 29.5L48.5 29.5L42 30.5" />
               </path>
-              <path class="away-o" stroke-width="9.4" d="M47.2 29.3L45 29.5L42 31.5">
-                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M47.2 29.3L45 29.5L42 31.5;M18.7 32L15.5 32.3L11 36;M47.2 29.3L45 29.5L42 31.5" />
+              <path class="away-o" stroke-width="10.4" d="M44 30.2L42 30.5L40 32.5">
+                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M44 30.2L42 30.5L40 32.5;M23.4 32.4L20.5 32.8L16.4 36.6;M44 30.2L42 30.5L40 32.5" />
               </path>
-              <path class="away-far" stroke-width="7.4" d="M45 29L54 28.5L45 29.5">
-                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M45 29L54 28.5L45 29.5;M45 29L29 31L15.5 32.3;M45 29L54 28.5L45 29.5" />
+              <path class="away-far" stroke-width="8" d="M41 29.5L48.5 29.5L42 30.5">
+                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M41 29.5L48.5 29.5L42 30.5;M41 29.5L30 31.5L20.5 32.8;M41 29.5L48.5 29.5L42 30.5" />
               </path>
-              <path class="away-boot" stroke-width="7.4" d="M47.2 29.3L45 29.5L42 31.5">
-                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M47.2 29.3L45 29.5L42 31.5;M18.7 32L15.5 32.3L11 36;M47.2 29.3L45 29.5L42 31.5" />
+              <path class="away-boot" stroke-width="8.4" d="M44 30.2L42 30.5L40 32.5">
+                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M44 30.2L42 30.5L40 32.5;M23.4 32.4L20.5 32.8L16.4 36.6;M44 30.2L42 30.5L40 32.5" />
               </path>
-              <path class="away-sole" stroke-width="1.3" d="M44.3 26.3L40.3 29">
-                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M44.3 26.3L40.3 29;M14.5 29.2L9.1 33.7;M44.3 26.3L40.3 29" />
+              <path class="away-sole" stroke-width="1.4" d="M40.3 27.1L37.5 30">
+                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M40.3 27.1L37.5 30;M18.9 29.3L14 34;M40.3 27.1L37.5 30" />
               </path>
-              <path class="away-o" stroke-width="8.2" d="M81 25L85 33.5L95.4 34.8">
-                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M81 25L85 33.5L95.4 34.8;M81 25L94 31L105.4 32.8;M81 25L85 33.5L95.4 34.8" />
+              <path class="away-o" stroke-width="8.6" d="M66 26L69.5 33.5L77.2 34.7">
+                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M66 26L69.5 33.5L77.2 34.7;M66 26L76 31.5L84.2 33.1;M66 26L69.5 33.5L77.2 34.7" />
               </path>
-              <path class="away-o" stroke-width="8.6" d="M97 35L97 35">
-                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M97 35L97 35;M107 33L107 33;M97 35L97 35" />
+              <path class="away-o" stroke-width="8.8" d="M79 35L79 35">
+                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M79 35L79 35;M86 33.5L86 33.5;M79 35L79 35" />
               </path>
-              <path class="away-far" stroke-width="6.2" d="M81 25L85 33.5L95.4 34.8">
-                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M81 25L85 33.5L95.4 34.8;M81 25L94 31L105.4 32.8;M81 25L85 33.5L95.4 34.8" />
+              <path class="away-far" stroke-width="6.6" d="M66 26L69.5 33.5L77.2 34.7">
+                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M66 26L69.5 33.5L77.2 34.7;M66 26L76 31.5L84.2 33.1;M66 26L69.5 33.5L77.2 34.7" />
               </path>
-              <path class="away-skin-far" stroke-width="6.6" d="M97 35L97 35">
-                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M97 35L97 35;M107 33L107 33;M97 35L97 35" />
+              <path class="away-skin-far" stroke-width="6.8" d="M79 35L79 35">
+                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M79 35L79 35;M86 33.5L86 33.5;M79 35L79 35" />
               </path>
-              <path class="away-o" stroke-width="9.4" d="M44 33L28 36L14 37.8">
-                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M44 33L28 36L14 37.8;M44 33L56 41.5L43 43.6;M44 33L28 36L14 37.8" />
+              <path class="away-o" stroke-width="10" d="M40 33.5L28.5 36L19 37.6">
+                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M40 33.5L28.5 36L19 37.6;M40 33.5L49.5 42L39.5 44;M40 33.5L28.5 36L19 37.6" />
               </path>
-              <path class="away-o" stroke-width="9.4" d="M17.4 37.4L14 37.8L9.5 41.6">
-                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M17.4 37.4L14 37.8L9.5 41.6;M46.1 43.1L43 43.6L38.5 47;M17.4 37.4L14 37.8L9.5 41.6" />
+              <path class="away-o" stroke-width="10.4" d="M21.9 37.1L19 37.6L14.8 41.6">
+                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M21.9 37.1L19 37.6L14.8 41.6;M42.5 43.4L39.5 44L35.3 47.6;M21.9 37.1L19 37.6L14.8 41.6" />
               </path>
-              <path class="away-o" stroke-width="8.2" d="M79 29L91 38L103.4 40.2">
-                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M79 29L91 38L103.4 40.2;M79 29L81 41L92.4 42.8;M79 29L91 38L103.4 40.2" />
+              <path class="away-o" stroke-width="8.6" d="M64 30L73 37.5L81.7 39.6">
+                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M64 30L73 37.5L81.7 39.6;M64 30L65.5 40.5L73.7 42.1;M64 30L73 37.5L81.7 39.6" />
               </path>
-              <path class="away-o" stroke-width="8.6" d="M105 40.5L105 40.5">
-                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M105 40.5L105 40.5;M94 43L94 43;M105 40.5L105 40.5" />
+              <path class="away-o" stroke-width="8.8" d="M83.5 40L83.5 40">
+                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M83.5 40L83.5 40;M75.5 42.5L75.5 42.5;M83.5 40L83.5 40" />
               </path>
-              <path class="away-o" stroke-width="7" d="M83 24L91 20.5" />
-              <path class="away-o" stroke-width="15.5" d="M44 31L80 26" />
-              <path class="away-skin" stroke-width="5" d="M83 24L91 20.5" />
-              <path class="away-cloth" stroke-width="13.5" d="M44 31L80 26" />
-              <ellipse class="away-dark" cx="48.2" cy="31.9" rx="3.2" ry="1.7" transform="rotate(-7.9 48.2 31.9)" />
-              <ellipse class="away-tan" cx="54.6" cy="27.1" rx="2.8" ry="1.5" transform="rotate(-7.9 54.6 27.1)" />
-              <ellipse class="away-dark" cx="60.2" cy="31.4" rx="3.3" ry="1.7" transform="rotate(-7.9 60.2 31.4)" />
-              <ellipse class="away-tan" cx="65.6" cy="26.8" rx="2.6" ry="1.4" transform="rotate(-7.9 65.6 26.8)" />
-              <ellipse class="away-dark" cx="71.2" cy="30.5" rx="2.6" ry="1.4" transform="rotate(-7.9 71.2 30.5)" />
-              <ellipse class="away-tan" cx="42.2" cy="28.6" rx="2.2" ry="1.2" transform="rotate(-7.9 42.2 28.6)" />
-              <ellipse class="away-tan" cx="76.8" cy="27.5" rx="2.2" ry="1.2" transform="rotate(-7.9 76.8 27.5)" />
-              <path class="away-belt" stroke-width="2.4" d="M50.2 23.3L52.1 36.7" />
-              <g class="away-flag" transform="rotate(-7.9 70.8 24.1)">
-                <rect x="67.5" y="21.9" width="6.6" height="4.4" rx="0.5" />
-                <circle class="away-white" cx="70.1" cy="24.1" r="1.2" />
-                <circle cx="70.5" cy="24.1" r="0.96" />
-                <circle class="away-white" cx="72.1" cy="24.1" r="0.48" />
+              <path class="away-o" stroke-width="7.6" d="M67.5 24.2L73.5 20.6" />
+              <path class="away-o" stroke-width="17.4" d="M40 31L65 26.2" />
+              <path class="away-skin" stroke-width="5.6" d="M67.5 24.2L73.5 20.6" />
+              <path class="away-cloth" stroke-width="15.4" d="M40 31L65 26.2" />
+              <ellipse class="away-dark" cx="43.7" cy="31.9" rx="3.2" ry="1.8" transform="rotate(-10.9 43.7 31.9)" />
+              <ellipse class="away-tan" cx="48.8" cy="26.3" rx="2.8" ry="1.5" transform="rotate(-10.9 48.8 26.3)" />
+              <ellipse class="away-dark" cx="52.9" cy="31.8" rx="3.2" ry="1.7" transform="rotate(-10.9 52.9 31.8)" />
+              <ellipse class="away-tan" cx="56.4" cy="26.2" rx="2.7" ry="1.5" transform="rotate(-10.9 56.4 26.2)" />
+              <ellipse class="away-dark" cx="59.3" cy="22.6" rx="2.4" ry="1.3" transform="rotate(-10.9 59.3 22.6)" />
+              <ellipse class="away-tan" cx="37.3" cy="28.5" rx="2.3" ry="1.3" transform="rotate(-10.9 37.3 28.5)" />
+              <ellipse class="away-tan" cx="60" cy="31.6" rx="2.3" ry="1.2" transform="rotate(-10.9 60 31.6)" />
+              <path class="away-belt" stroke-width="2.6" d="M44.7 22.3L47.6 37.4" />
+              <circle class="away-face" cx="84.3" cy="19.8" r="1.5" />
+              <circle class="away-face" cx="77.5" cy="17.6" r="7.4" />
+              <circle class="away-ink" cx="81.4" cy="18.5" r="1.1" />
+              <path class="away-line" stroke-width="0.9" d="M80.8 22.3L83.1 21.8" />
+              <path class="away-line" stroke-width="1.2" d="M74.9 19.2L77.1 24.2" />
+              <path class="away-helmet" d="M69 19.9A8.9 8.9 0 0 1 86 14.3L88 15.4 86.5 16.6 69.4 21.8Z" />
+              <ellipse class="away-tan" cx="74.3" cy="12.2" rx="2" ry="1.1" transform="rotate(-25 74.3 12.2)" />
+              <ellipse class="away-spot" cx="79.9" cy="10.7" rx="1.8" ry="1" transform="rotate(8 79.9 10.7)" />
+              <path class="away-near" stroke-width="8" d="M40 33.5L28.5 36L19 37.6">
+                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M40 33.5L28.5 36L19 37.6;M40 33.5L49.5 42L39.5 44;M40 33.5L28.5 36L19 37.6" />
+              </path>
+              <path class="away-boot" stroke-width="8.4" d="M21.9 37.1L19 37.6L14.8 41.6">
+                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M21.9 37.1L19 37.6L14.8 41.6;M42.5 43.4L39.5 44L35.3 47.6;M21.9 37.1L19 37.6L14.8 41.6" />
+              </path>
+              <path class="away-sole" stroke-width="1.4" d="M17.4 34.2L12.3 39">
+                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M17.4 34.2L12.3 39;M38.1 40.5L33 44.9;M17.4 34.2L12.3 39" />
+              </path>
+              <path class="away-near" stroke-width="6.6" d="M64 30L73 37.5L81.7 39.6">
+                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M64 30L73 37.5L81.7 39.6;M64 30L65.5 40.5L73.7 42.1;M64 30L73 37.5L81.7 39.6" />
+              </path>
+              <path class="away-skin" stroke-width="6.8" d="M83.5 40L83.5 40">
+                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M83.5 40L83.5 40;M75.5 42.5L75.5 42.5;M83.5 40L83.5 40" />
+              </path>
+              <g transform="translate(68 33.3)">
+                <animateTransform attributeName="transform" type="translate" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="68 33.3;64.7 34.6;68 33.3" />
+                <g transform="rotate(39.8)">
+                  <animateTransform attributeName="transform" type="rotate" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="39.8;81.9;39.8" />
+                  <g class="away-flag">
+                    <rect x="-1.9" y="-2.8" width="3.8" height="5.6" rx="0.45" />
+                    <circle class="away-white" cx="0" cy="0.7" r="1.02" />
+                    <circle cx="0" cy="0.38" r="0.82" />
+                    <circle class="away-white" cx="0" cy="-1.05" r="0.42" />
+                  </g>
+                </g>
               </g>
-              <circle class="away-face" cx="101.2" cy="19.2" r="1.3" />
-              <circle class="away-face" cx="95" cy="17.5" r="6.3" />
-              <circle class="away-ink" cx="98.7" cy="18" r="0.95" />
-              <path class="away-line" stroke-width="0.8" d="M98.4 21.4L100.3 21" />
-              <path class="away-line" stroke-width="1.1" d="M93.3 19L95.4 23.4" />
-              <path class="away-helmet" d="M87.5 19.3A7.9 7.9 0 0 1 102.5 14.5L104.4 15.5 103.1 16.5 87.9 21.1Z" />
-              <ellipse class="away-tan" cx="92.6" cy="13.2" rx="1.8" ry="1" transform="rotate(-25 92.6 13.2)" />
-              <ellipse class="away-spot" cx="97.6" cy="11.9" rx="1.6" ry="0.9" transform="rotate(10 97.6 11.9)" />
-              <path class="away-near" stroke-width="7.4" d="M44 33L28 36L14 37.8">
-                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M44 33L28 36L14 37.8;M44 33L56 41.5L43 43.6;M44 33L28 36L14 37.8" />
-              </path>
-              <path class="away-boot" stroke-width="7.4" d="M17.4 37.4L14 37.8L9.5 41.6">
-                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M17.4 37.4L14 37.8L9.5 41.6;M46.1 43.1L43 43.6L38.5 47;M17.4 37.4L14 37.8L9.5 41.6" />
-              </path>
-              <path class="away-sole" stroke-width="1.3" d="M13 34.7L7.6 39.3">
-                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M13 34.7L7.6 39.3;M42.1 40.5L36.7 44.6;M13 34.7L7.6 39.3" />
-              </path>
-              <path class="away-near" stroke-width="6.2" d="M79 29L91 38L103.4 40.2">
-                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M79 29L91 38L103.4 40.2;M79 29L81 41L92.4 42.8;M79 29L91 38L103.4 40.2" />
-              </path>
-              <path class="away-skin" stroke-width="6.6" d="M105 40.5L105 40.5">
-                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M105 40.5L105 40.5;M94 43L94 43;M105 40.5L105 40.5" />
-              </path>
             </g>
         </svg>
       </div>
@@ -284,9 +291,9 @@
       border-bottom-color: var(--global-text-color-light);
     }
     .away-popup .away-soldier {
-      width: 24vw;
-      min-width: 170px;
-      max-width: 320px;
+      width: 20vw;
+      min-width: 150px;
+      max-width: 270px;
       height: auto;
     }
     /* the lane the soldier crawls along, with the ground as a dashed line */
