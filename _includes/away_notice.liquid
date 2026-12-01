@@ -21,6 +21,9 @@
 
   The block's `share_image` (a still of the soldier, assets/img/2026-12-01-away-card-*.png) is the home page's link
   preview image while the notice runs; _includes/metadata.liquid reads it. Remove the two images with the notice.
+
+  The notice also has a page of its own for sharing as a link, _pages/*/duyuru.md, whose link preview image is a
+  looping GIF of the soldier (assets/away/). Remove both with the notice.
 {%- endcomment -%}
 {% assign away = include.notice %}
 {% assign away_now = site.time | date: '%s' | plus: 0 %}
