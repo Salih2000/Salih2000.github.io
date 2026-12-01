@@ -11,7 +11,7 @@ away_notice:
   label: Duyuru
   ok: Tamam
   close: Kapat
-  text: "Dostlarıma, iş arkadaşlarıma, ortaklarıma ve müttefiklerime: 5–31 Aralık (05.12.2026 – 31.12.2026) arasında bedelli askerlik hizmetimi yapıyor olacağım. Bu süreçte internet erişimim olmayacak, telefona da ancak sınırlı erişebileceğim. Ocak ayının ilk haftası itibarıyla döneceğim."
+  text: "Dostlarıma, iş arkadaşlarıma, ortaklarıma ve müttefiklerime: 5–31 Aralık (05.12.2026 – 31.12.2026) arasında bedelli askerlik hizmetimi yapıyor olacağım. Bu süreçte internet erişimim olmayacak, telefona da ancak sınırlı erişebileceğim. Ocak ayının ilk haftası itibarıyla döneceğim. Görüşmek üzere!"
 
 profile:
   align: right
