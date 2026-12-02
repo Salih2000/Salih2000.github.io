@@ -22,6 +22,10 @@
   The block's `share_image` (a still of the soldier, assets/img/2026-12-01-away-card-*.png) is the home page's link
   preview image while the notice runs; _includes/metadata.liquid reads it. Remove the two images with the notice.
 
+  Five more scenes with the same soldier (cutting potatoes, dozing on guard until the commander shouts, mopping,
+  firing a G3, marching in a parade) are animated drawings of their own in assets/away/scene-*.svg. A small picture
+  in the window and in the box goes through them one after another.
+
   The notice also has a page of its own for sharing as a link, _pages/*/duyuru.md, whose link preview image is a
   looping GIF of the soldier (assets/away/). Remove both with the notice.
 {%- endcomment -%}
@@ -127,11 +131,26 @@
       </div>
     </div>
   {% endcapture %}
+  {% capture away_scene %}
+    <img
+      class="away-scene"
+      src="{{ '/assets/away/scene-potato.svg' | relative_url }}"
+      data-scenes="potato:5200,sentry:9000,mop:6000,firing:5400,march:6000"
+      alt=""
+      aria-hidden="true"
+      width="190"
+      height="120"
+      decoding="async"
+    >
+  {% endcapture %}
   <aside class="away-notice" role="note" data-until="{{ away.until | date_to_xmlschema }}">
-    <p>
-      <strong>{{ away.label }}:</strong>
-      {{ away.text }}
-    </p>
+    <div class="away-notice-row">
+      <p>
+        <strong>{{ away.label }}:</strong>
+        {{ away.text }}
+      </p>
+      {{ away_scene }}
+    </div>
     {{ away_soldier }}
   </aside>
   <dialog class="away-popup" aria-labelledby="away-popup-title">
@@ -139,6 +158,7 @@
       <button type="button" class="away-popup-x" data-away-close aria-label="{{ away.close }}">×</button>
       <h2 id="away-popup-title">{{ away.label }}</h2>
       <p>{{ away.text }}</p>
+      {{ away_scene }}
       <button type="button" class="away-popup-ok" data-away-close autofocus>{{ away.ok }}</button>
     </div>
     {{ away_soldier }}
@@ -150,10 +170,37 @@
       var box = document.querySelector('.away-notice');
       var popup = document.querySelector('.away-popup');
       if (!box || !popup) return;
-      // Visitors who ask for less motion get the soldier lying still; the CSS below stops the crawl across.
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Visitors who ask for less motion get the soldier lying still; the CSS below stops the crawl across and
+      // hides the picture of the other scenes.
+      var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (lessMotion) {
         Array.prototype.forEach.call(document.querySelectorAll('.away-soldier'), function (soldier) {
           if (soldier.pauseAnimations) soldier.pauseAnimations();
+        });
+      }
+      // The small picture goes through the scenes in data-scenes ("name:milliseconds, ..."), each an animated
+      // drawing in assets/away/scene-<name>.svg. Without this script it stays on the first one.
+      if (!lessMotion) {
+        Array.prototype.forEach.call(document.querySelectorAll('.away-scene'), function (picture) {
+          var scenes = (picture.getAttribute('data-scenes') || '').split(',');
+          var now = 0;
+          if (scenes.length < 2) return;
+          picture.addEventListener('load', function () {
+            picture.style.opacity = 1;
+          });
+          (function wait() {
+            setTimeout(
+              function () {
+                now = (now + 1) % scenes.length;
+                picture.style.opacity = 0;
+                setTimeout(function () {
+                  picture.src = picture.src.replace(/scene-[a-z]+\.svg/, 'scene-' + scenes[now].split(':')[0] + '.svg');
+                  wait();
+                }, 300);
+              },
+              Number(scenes[now].split(':')[1]) || 6000
+            );
+          })();
         });
       }
       var until = box.dataset.until;
@@ -299,6 +346,40 @@
       max-width: 270px;
       height: auto;
     }
+    /* the small picture that goes through the other scenes: beside the text in the box, under it in the window */
+    .away-scene {
+      display: block;
+      width: 190px;
+      height: 120px;
+      object-fit: contain;
+      transition: opacity 0.3s;
+    }
+    .away-notice-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .away-notice-row p {
+      flex: 1;
+    }
+    .away-notice-row .away-scene {
+      flex: none;
+      margin-bottom: 0.25rem;
+    }
+    .away-popup .away-scene {
+      width: 300px;
+      max-width: 100%;
+      height: 180px;
+      margin: 0 auto 1rem;
+    }
+    @media (max-width: 575.98px) {
+      .away-notice-row {
+        display: block;
+      }
+      .away-notice-row .away-scene {
+        margin: 0 auto 0.25rem;
+      }
+    }
     /* the lane the soldier crawls along, with the ground as a dashed line */
     .away-lane {
       position: relative;
@@ -422,6 +503,9 @@
       }
       .away-wait .away-track {
         visibility: hidden;
+      }
+      .away-scene {
+        display: none;
       }
     }
   </style>
