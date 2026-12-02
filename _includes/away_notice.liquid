@@ -135,7 +135,7 @@
     <img
       class="away-scene"
       src="{{ '/assets/away/scene-potato.svg' | relative_url }}"
-      data-scenes="potato:5200,sentry:9000,mop:6000,firing:5400,march:6000"
+      data-scenes="potato:5200,sentry:12000,mop:6000,firing:5400,march:6000"
       alt=""
       aria-hidden="true"
       width="190"
@@ -184,6 +184,7 @@
         Array.prototype.forEach.call(document.querySelectorAll('.away-scene'), function (picture) {
           var scenes = (picture.getAttribute('data-scenes') || '').split(',');
           var now = 0;
+          var shown = 0;
           if (scenes.length < 2) return;
           picture.addEventListener('load', function () {
             picture.style.opacity = 1;
@@ -194,7 +195,9 @@
                 now = (now + 1) % scenes.length;
                 picture.style.opacity = 0;
                 setTimeout(function () {
-                  picture.src = picture.src.replace(/scene-[a-z]+\.svg/, 'scene-' + scenes[now].split(':')[0] + '.svg');
+                  // the number makes each showing a fresh copy of the drawing, so its story starts at the beginning
+                  shown += 1;
+                  picture.src = picture.src.replace(/scene-[a-z]+\.svg(\?n=\d+)?/, 'scene-' + scenes[now].split(':')[0] + '.svg?n=' + shown);
                   wait();
                 }, 300);
               },
