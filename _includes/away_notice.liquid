@@ -212,20 +212,17 @@
         return;
       }
       if (typeof popup.showModal !== 'function') return;
-      var key = 'away-notice-closed';
+      // the pop-up opens only once in a browser: after it has been shown, later visits get only the box
+      var key = 'away-notice-seen';
       try {
-        if (sessionStorage.getItem(key) === until) return;
+        // the second key is what the pop-up wrote until 3 December, when it came back in every new session
+        if (localStorage.getItem(key) === until || sessionStorage.getItem('away-notice-closed') === until) return;
       } catch (error) {
-        // no session storage (private window, blocked site data): the pop-up opens on every visit to the home page
+        // no site storage (blocked site data): the pop-up opens on every visit to the home page
       }
       box.classList.add('away-wait');
       popup.addEventListener('close', function () {
         box.classList.remove('away-wait');
-        try {
-          sessionStorage.setItem(key, until);
-        } catch (error) {
-          // see above
-        }
       });
       popup.addEventListener('click', function (event) {
         if (!event.target.closest('.away-popup-window') || event.target.closest('[data-away-close]')) popup.close();
@@ -235,6 +232,12 @@
           if (!popup.open) popup.showModal();
         } catch (error) {
           box.classList.remove('away-wait');
+          return;
+        }
+        try {
+          localStorage.setItem(key, until);
+        } catch (error) {
+          // see above
         }
       }, 600);
     })();
