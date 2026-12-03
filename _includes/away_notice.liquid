@@ -3,10 +3,10 @@
   has an `away_notice` block (label, text, ok, close, until). It shows twice:
 
   1. A pop-up window over a blurred page, shortly after the page loads, with a soldier crawling across the whole
-     screen under it. Closing it (the button, the ×, Esc or a click outside the window) keeps it closed for the rest
-     of the browser session.
+     screen under it. It opens only once in a browser: once it has been shown, later visits get only the box. It
+     closes with the button, the ×, Esc or a click outside the window.
   2. A box at the top of the page that stays. Its soldier waits until the pop-up is closed and then crawls in from
-     the left; with no pop-up (already closed in this session, or no script) it crawls from the start.
+     the left; with no pop-up (already shown in this browser, or no script) it crawls from the start.
 
   `until` is the first day the notice is gone: a build on or after that day leaves it out, and the script hides it in
   a page that was built earlier.
@@ -164,7 +164,7 @@
     {{ away_soldier }}
   </dialog>
   <script>
-    // From the notice's end day on, hide it. Before that, open the pop-up once per browser session; while it is
+    // From the notice's end day on, hide it. Before that, open the pop-up once per browser; while it is
     // open the soldier in the box waits (class away-wait) and starts crawling when the pop-up closes.
     (function () {
       var box = document.querySelector('.away-notice');
