@@ -2,6 +2,8 @@
 page_id: away
 layout: page
 title: Duyuru
+# the link card in WhatsApp and the browser tab show only the name, without "Duyuru" (Salih, 3 December 2026)
+name_only_title: true
 permalink: /duyuru/
 # The away notice as an address of its own, for sharing as a link: the card that chat apps build from it shows the
 # crawling soldier (a looping GIF; an app that does not animate link cards shows its first frame) with the notice

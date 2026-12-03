@@ -78,7 +78,9 @@
   {% assign description = site.data[site.active_lang].strings.site_description %}
 {% endif %}
 <title>
-  {% if page.seo_title %}
+  {% if page.name_only_title %}
+    {{ title }}
+  {% elsif page.seo_title %}
     {{ page.seo_title }} | {{ title }}
   {% elsif page.url == '/blog/index.html' %}
     {{ page.title }} | {{ title }}
@@ -148,7 +150,7 @@
   <meta property="og:type" content="{% if is_blog_post %}article{% else %}website{% endif %}">
   <meta
     property="og:title"
-    content="{% if page.seo_title %}{{ page.seo_title }} | {{ title }}{% elsif page.url == '/' and site_tagline %}{{ title }} | {{ site_tagline }}{% elsif page.title %}{{ page_title }} | {{ title }}{% else %}{{ title }}{% endif %}"
+    content="{% if page.name_only_title %}{{ title }}{% elsif page.seo_title %}{{ page.seo_title }} | {{ title }}{% elsif page.url == '/' and site_tagline %}{{ title }} | {{ site_tagline }}{% elsif page.title %}{{ page_title }} | {{ title }}{% else %}{{ title }}{% endif %}"
   >
   <meta property="og:url" content="{{ canonical_url }}">
   <meta property="og:description" content="{{ description }}">
@@ -166,7 +168,7 @@
   <meta name="twitter:card" content="{{ share_card }}">
   <meta
     name="twitter:title"
-    content="{% if page.seo_title %}{{ page.seo_title }}{% elsif page.url == '/' and site_tagline %}{{ title }} | {{ site_tagline }}{% elsif page.title %}{{ page_title }}{% else %}{{ title }}{% endif %}"
+    content="{% if page.name_only_title %}{{ title }}{% elsif page.seo_title %}{{ page.seo_title }}{% elsif page.url == '/' and site_tagline %}{{ title }} | {{ site_tagline }}{% elsif page.title %}{{ page_title }}{% else %}{{ title }}{% endif %}"
   >
   <meta name="twitter:description" content="{{ description }}">
   {% if share_image %}
