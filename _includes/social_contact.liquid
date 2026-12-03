@@ -1,6 +1,12 @@
 <!-- Social -->
+{% capture social_icons %}{% social_links %}{% endcapture %}
+{% if site.data.socials.email %}
+  {% comment %} The mail icon shows the address on hover (see .contact-icons a[data-preview] in _base.scss) instead of the theme's "Email" title. {% endcomment %}
+  {% capture email_preview %}aria-label="{{ site.data.socials.email }}" data-preview="{{ site.data.socials.email }}"{% endcapture %}
+  {% assign social_icons = social_icons | replace: "title='Email'", email_preview %}
+{% endif %}
 <div class="social{% if include.post_footer %} post-social{% endif %}">
-  <div class="contact-icons">{% social_links %}</div>
+  <div class="contact-icons">{{ social_icons }}</div>
 
   <div class="contact-note">{{ site.data[site.active_lang].strings.contact_note }}</div>
 </div>
