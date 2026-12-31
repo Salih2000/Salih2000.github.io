@@ -126,22 +126,13 @@
 {% endif %}
 
 {% comment %}
-  The link preview image and the card size that goes with it. While the home page's away notice runs
-  (_includes/away_notice.liquid), the notice's `share_image` is the preview image; a build on or after the notice's
-  `until` day goes back to the usual one. The structured data further down keeps the usual image throughout.
+  The link preview image and the card size that goes with it. The structured data further down keeps the usual image
+  throughout.
 {% endcomment %}
 {% assign share_image = page.og_image | default: site.og_image %}
 {% assign share_card = 'summary' %}
 {% if page.og_image %}
   {% assign share_card = 'summary_large_image' %}
-{% endif %}
-{% if page.away_notice.share_image %}
-  {% assign away_now = site.time | date: '%s' | plus: 0 %}
-  {% assign away_until = page.away_notice.until | date: '%s' | plus: 0 %}
-  {% if away_now < away_until %}
-    {% assign share_image = page.away_notice.share_image %}
-    {% assign share_card = 'summary_large_image' %}
-  {% endif %}
 {% endif %}
 
 {% if site.serve_og_meta %}

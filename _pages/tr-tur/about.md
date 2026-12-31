@@ -5,15 +5,6 @@ title: Hakkımda
 permalink: /
 subtitle: "Merhaba,"
 
-# Temporary pop-up notice on the home page (_includes/away_notice.liquid). `until` is the first day it is gone.
-away_notice:
-  until: 2027-01-08
-  label: Duyuru
-  ok: Tamam
-  close: Kapat
-  share_image: https://salihkilic.net/assets/img/2026-12-01-away-card-tr.png
-  text: "Dostlarıma, aile eşrafıma, iş arkadaşlarıma, ortaklarıma ve müttefiklerime: 5–31 Aralık (05.12.2026 – 31.12.2026) arasında askerlik hizmetimi yapacağım. Bu süreçte internet erişimim olmayacak, telefona da ancak sınırlı erişebileceğim. Ocak ayının ilk haftası itibarıyla döneceğim. Görüşmek üzere!"
-
 profile:
   align: right
   image: prof_pic.jpg

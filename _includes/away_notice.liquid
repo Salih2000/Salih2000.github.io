@@ -1,48 +1,24 @@
 {%- comment -%}
-  Temporary "I am away" notice for the home page only: _layouts/about.liquid includes it when the page's front matter
-  has an `away_notice` block (label, text, ok, close, until). It shows twice:
-
-  1. A pop-up window over a blurred page, shortly after the page loads, with a soldier crawling across the whole
-     screen under it. It opens only once in a browser: once it has been shown, later visits get only the box. It
-     closes with the button, the ×, Esc or a click outside the window.
-  2. A box at the top of the page that stays. Its soldier waits until the pop-up is closed and then crawls in from
-     the left; with no pop-up (already shown in this browser, or no script) it crawls from the start.
-
-  `until` is the first day the notice is gone: a build on or after that day leaves it out, and the script hides it in
-  a page that was built earlier.
+  Military-service away notice box for the dedicated news page (_news/*/military-service.md): accepts `label` and `text`
+  and shows the text alongside the five cycling SVG scenes (assets/away/scene-*.svg) above the inline crawling soldier.
 
   The crawling soldier is drawn here (no outside image or GIF), seen from the side and a little above, so the near
   arm and leg sit lower in the picture than the far ones. Each limb is a path that moves between two poses: near arm
   reaching with the far leg drawn up, then the other way round. Every outline (class away-o) that joins the body is
   drawn before the body's fill, so the body and its near limbs read as one outlined shape. The flag is a patch on the
   upper sleeve of the near arm, where a uniform carries it: it moves and turns with the upper arm.
-  The styles are kept in this file so the whole notice can be removed in one go: delete this file, its include in
-  the layout and the `away_notice` block in _pages/*/about.md.
 
-  The block's `share_image` (a still of the soldier, assets/img/2026-12-01-away-card-*.png) is the home page's link
-  preview image while the notice runs; _includes/metadata.liquid reads it. Remove the two images with the notice.
-
-  Five more scenes with the same soldier (cutting potatoes, dozing on guard until the commander shouts, mopping,
-  firing a G3, marching in a parade) are animated drawings of their own in assets/away/scene-*.svg. A small picture
-  in the window and in the box goes through them one after another.
-
-  The notice also has a page of its own for sharing as a link, _pages/*/duyuru.md, whose link preview image is a
-  looping GIF of the soldier (assets/away/). Remove both with the notice.
+  The styles live here so the notice remains self-contained.
 {%- endcomment -%}
-{% assign away = include.notice %}
-{% assign away_now = site.time | date: '%s' | plus: 0 %}
-{% assign away_until = away.until | date: '%s' | plus: 0 %}
-{% if away_now < away_until %}
-  {% capture away_soldier %}
-    <div class="away-lane" aria-hidden="true">
-      <div class="away-track">
-        <svg class="away-soldier" viewBox="8 6 85 48" width="128" height="72" focusable="false">
-            <ellipse class="away-shadow" cx="51" cy="47.8" rx="40" ry="3.2" />
-            <g>
-              <animateTransform attributeName="transform" type="translate" dur="0.9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="0 0;0 0.5;0 0" />
-              <path class="away-o" stroke-width="10" d="M41 29.5L48.5 29.5L42 30.5">
-                <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M41 29.5L48.5 29.5L42 30.5;M41 29.5L30 31.5L20.5 32.8;M41 29.5L48.5 29.5L42 30.5" />
-              </path>
+{% capture away_soldier %}<div class="away-lane" aria-hidden="true">
+  <div class="away-track">
+    <svg class="away-soldier" viewBox="8 6 85 48" width="128" height="72" focusable="false">
+      <ellipse class="away-shadow" cx="51" cy="47.8" rx="40" ry="3.2" />
+      <g>
+        <animateTransform attributeName="transform" type="translate" dur="0.9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="0 0;0 0.5;0 0" />
+        <path class="away-o" stroke-width="10" d="M41 29.5L48.5 29.5L42 30.5">
+          <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M41 29.5L48.5 29.5L42 30.5;M41 29.5L30 31.5L20.5 32.8;M41 29.5L48.5 29.5L42 30.5" />
+        </path>
               <path class="away-o" stroke-width="10.4" d="M44 30.2L42 30.5L40 32.5">
                 <animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M44 30.2L42 30.5L40 32.5;M23.4 32.4L20.5 32.8L16.4 36.6;M44 30.2L42 30.5L40 32.5" />
               </path>
@@ -127,392 +103,222 @@
                 </g>
               </g>
             </g>
-        </svg>
-      </div>
-    </div>
-  {% endcapture %}
-  {% capture away_scene %}
-    <img
-      class="away-scene"
-      src="{{ '/assets/away/scene-potato.svg' | relative_url }}"
-      data-scenes="potato:5200,sentry:13400,mop:6000,firing:5400,march:6000"
-      alt=""
-      aria-hidden="true"
-      width="190"
-      height="120"
-      decoding="async"
-    >
-  {% endcapture %}
-  <aside class="away-notice" role="note" data-until="{{ away.until | date_to_xmlschema }}">
-    <div class="away-notice-row">
-      <p>
-        <strong>{{ away.label }}:</strong>
-        {{ away.text }}
-      </p>
-      {{ away_scene }}
-    </div>
-    {{ away_soldier }}
-  </aside>
-  <dialog class="away-popup" aria-labelledby="away-popup-title">
-    <div class="away-popup-window">
-      <button type="button" class="away-popup-x" data-away-close aria-label="{{ away.close }}">×</button>
-      <h2 id="away-popup-title">{{ away.label }}</h2>
-      <p>{{ away.text }}</p>
-      {{ away_scene }}
-      <button type="button" class="away-popup-ok" data-away-close autofocus>{{ away.ok }}</button>
-    </div>
-    {{ away_soldier }}
-  </dialog>
-  <script>
-    // From the notice's end day on, hide it. Before that, open the pop-up once per browser; while it is
-    // open the soldier in the box waits (class away-wait) and starts crawling when the pop-up closes.
-    (function () {
-      var box = document.querySelector('.away-notice');
-      var popup = document.querySelector('.away-popup');
-      if (!box || !popup) return;
-      // Visitors who ask for less motion get the soldier lying still; the CSS below stops the crawl across and
-      // hides the picture of the other scenes.
-      var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (lessMotion) {
-        Array.prototype.forEach.call(document.querySelectorAll('.away-soldier'), function (soldier) {
-          if (soldier.pauseAnimations) soldier.pauseAnimations();
-        });
-      }
-      // The small picture goes through the scenes in data-scenes ("name:milliseconds, ..."), each an animated
-      // drawing in assets/away/scene-<name>.svg. Without this script it stays on the first one.
-      if (!lessMotion) {
-        Array.prototype.forEach.call(document.querySelectorAll('.away-scene'), function (picture) {
-          var scenes = (picture.getAttribute('data-scenes') || '').split(',');
-          var now = 0;
-          var shown = 0;
-          if (scenes.length < 2) return;
-          picture.addEventListener('load', function () {
-            picture.style.opacity = 1;
-          });
-          (function wait() {
-            setTimeout(
-              function () {
-                now = (now + 1) % scenes.length;
-                picture.style.opacity = 0;
-                setTimeout(function () {
-                  // the number makes each showing a fresh copy of the drawing, so its story starts at the beginning
-                  shown += 1;
-                  picture.src = picture.src.replace(/scene-[a-z]+\.svg(\?n=\d+)?/, 'scene-' + scenes[now].split(':')[0] + '.svg?n=' + shown);
-                  wait();
-                }, 300);
-              },
-              Number(scenes[now].split(':')[1]) || 6000
-            );
-          })();
-        });
-      }
-      var until = box.dataset.until;
-      if (Date.now() >= Date.parse(until)) {
-        box.hidden = true;
-        return;
-      }
-      if (typeof popup.showModal !== 'function') return;
-      // the pop-up opens only once in a browser: after it has been shown, later visits get only the box
-      var key = 'away-notice-seen';
-      try {
-        // the second key is what the pop-up wrote until 3 December, when it came back in every new session
-        if (localStorage.getItem(key) === until || sessionStorage.getItem('away-notice-closed') === until) return;
-      } catch (error) {
-        // no site storage (blocked site data): the pop-up opens on every visit to the home page
-      }
-      box.classList.add('away-wait');
-      popup.addEventListener('close', function () {
-        box.classList.remove('away-wait');
+    </svg>
+  </div>
+</div>{% endcapture %}
+{% capture away_scene %}<img
+  class="away-scene"
+  src="{{ '/assets/away/scene-potato.svg' | relative_url }}"
+  data-scenes="potato:5200,sentry:13400,mop:6000,firing:5400,march:6000"
+  alt=""
+  aria-hidden="true"
+  width="190"
+  height="120"
+  decoding="async"
+>{% endcapture %}
+<aside class="away-notice" role="note">
+  <div class="away-notice-row">
+    <p>
+      <strong>{{ include.label }}:</strong>
+      {{ include.text }}
+    </p>
+    {{ away_scene }}
+  </div>
+  {{ away_soldier }}
+</aside>
+<script>
+  // Cycle the five SVG scenes inside the card, or hold the crawling soldier still for reduced motion.
+  (function () {
+    var lessMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (lessMotion) {
+      Array.prototype.forEach.call(document.querySelectorAll('.away-soldier'), function (soldier) {
+        if (soldier.pauseAnimations) soldier.pauseAnimations();
       });
-      popup.addEventListener('click', function (event) {
-        if (!event.target.closest('.away-popup-window') || event.target.closest('[data-away-close]')) popup.close();
+      return;
+    }
+    // The small picture goes through the scenes in data-scenes ("name:milliseconds, ..."), each an animated
+    // drawing in assets/away/scene-<name>.svg. Without this script it stays on the first one.
+    Array.prototype.forEach.call(document.querySelectorAll('.away-scene'), function (picture) {
+      var scenes = (picture.getAttribute('data-scenes') || '').split(',');
+      var now = 0;
+      var shown = 0;
+      if (scenes.length < 2) return;
+      picture.addEventListener('load', function () {
+        picture.style.opacity = 1;
       });
-      setTimeout(function () {
-        try {
-          if (!popup.open) popup.showModal();
-        } catch (error) {
-          box.classList.remove('away-wait');
-          return;
-        }
-        try {
-          localStorage.setItem(key, until);
-        } catch (error) {
-          // see above
-        }
-      }, 600);
-    })();
-  </script>
-  <style>
-    /* the box that stays at the top of the page */
-    .away-notice {
-      margin: 0 0 1.25rem;
-      padding: 0.75rem 1rem 0;
-      border: 1px solid var(--global-divider-color);
-      border-left: 4px solid var(--global-theme-color);
-      border-radius: 6px;
-      background-color: var(--global-card-bg-color);
-      overflow: hidden;
-    }
-    .away-notice p {
-      margin: 0 0 0.5rem;
-    }
-    .away-notice .away-lane {
-      margin: 0 -1rem;
-    }
-    /* the pop-up: a see-through layer over the whole screen that holds the window and, under it, the soldier's lane */
-    .away-popup {
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      max-width: none;
-      max-height: none;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      color: var(--global-text-color);
-      overflow: hidden;
-    }
-    .away-popup[open] {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-    /* the page behind the pop-up: dimmed and blurred */
-    .away-popup::backdrop {
-      background-color: rgba(0, 0, 0, 0.3);
-      -webkit-backdrop-filter: blur(6px);
-      backdrop-filter: blur(6px);
-    }
-    /* frosted glass: a see-through window that blurs what is behind it */
-    .away-popup-window {
-      position: relative;
-      width: 30rem;
-      max-width: calc(100% - 2rem);
-      padding: 1.25rem 1.5rem 1.4rem;
-      border: 1px solid var(--global-divider-color);
-      border-top: 4px solid var(--global-theme-color);
-      border-radius: 12px;
-      background-color: rgba(255, 255, 255, 0.72);
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
-      animation: away-open 0.35s ease-out;
-    }
-    html[data-theme='dark'] .away-popup-window {
-      background-color: rgba(33, 37, 41, 0.72);
-    }
-    .away-popup h2 {
-      margin: 0 2rem 0.6rem 0;
-      font-size: 1.25rem;
-      font-weight: 600;
-    }
-    .away-popup p {
-      margin: 0 0 1rem;
-    }
-    .away-popup-ok {
-      padding: 0.35rem 1.1rem;
-      border: 0;
-      border-radius: 4px;
-      background: var(--global-theme-color);
-      color: var(--global-bg-color);
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .away-popup-x {
-      position: absolute;
-      top: 0.6rem;
-      right: 0.75rem;
-      width: 2rem;
-      height: 2rem;
-      padding: 0;
-      border: 0;
-      border-radius: 50%;
-      background: transparent;
-      color: var(--global-text-color);
-      font-size: 1.5rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-    .away-popup-x:hover {
-      color: var(--global-theme-color);
-    }
-    .away-popup .away-lane {
-      width: 100%;
-      margin-top: 1rem;
-    }
-    .away-popup .away-lane::before {
-      border-bottom-color: var(--global-text-color-light);
-    }
-    .away-popup .away-soldier {
-      width: 20vw;
-      min-width: 150px;
-      max-width: 270px;
-      height: auto;
-    }
-    /* the small picture that goes through the other scenes: beside the text in the box, under it in the window */
-    .away-scene {
-      display: block;
-      width: 190px;
-      height: 120px;
-      object-fit: contain;
-      transition: opacity 0.3s;
-    }
+      (function wait() {
+        setTimeout(
+          function () {
+            now = (now + 1) % scenes.length;
+            picture.style.opacity = 0;
+            setTimeout(function () {
+              // the number makes each showing a fresh copy of the drawing, so its story starts at the beginning
+              shown += 1;
+              picture.src = picture.src.replace(/scene-[a-z]+\.svg(\?n=\d+)?/, 'scene-' + scenes[now].split(':')[0] + '.svg?n=' + shown);
+              wait();
+            }, 300);
+          },
+          Number(scenes[now].split(':')[1]) || 6000
+        );
+      })();
+    });
+  })();
+</script>
+<style>
+  .away-notice {
+    margin: 0 0 1.25rem;
+    padding: 0.75rem 1rem 0;
+    border: 1px solid var(--global-divider-color);
+    border-left: 4px solid var(--global-theme-color);
+    border-radius: 6px;
+    background-color: var(--global-card-bg-color);
+    overflow: hidden;
+  }
+  .away-notice p {
+    margin: 0 0 0.5rem;
+  }
+  .away-notice .away-lane {
+    margin: 0 -1rem;
+  }
+  /* the small picture beside the text that goes through the five scenes */
+  .away-scene {
+    display: block;
+    width: 190px;
+    height: 120px;
+    object-fit: contain;
+    transition: opacity 0.3s;
+  }
+  .away-notice-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .away-notice-row p {
+    flex: 1;
+  }
+  .away-notice-row .away-scene {
+    flex: none;
+    margin-bottom: 0.25rem;
+  }
+  @media (max-width: 575.98px) {
     .away-notice-row {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-    .away-notice-row p {
-      flex: 1;
+      display: block;
     }
     .away-notice-row .away-scene {
-      flex: none;
-      margin-bottom: 0.25rem;
+      margin: 0 auto 0.25rem;
     }
-    .away-popup .away-scene {
-      width: 300px;
-      max-width: 100%;
-      height: 180px;
-      margin: 0 auto 1rem;
-    }
-    @media (max-width: 575.98px) {
-      .away-notice-row {
-        display: block;
-      }
-      .away-notice-row .away-scene {
-        margin: 0 auto 0.25rem;
-      }
-    }
-    /* the lane the soldier crawls along, with the ground as a dashed line */
-    .away-lane {
-      position: relative;
-      padding-bottom: 3px;
-      overflow: hidden;
-    }
-    .away-lane::before {
-      content: '';
-      position: absolute;
+  }
+  /* the lane the soldier crawls along, with the ground as a dashed line */
+  .away-lane {
+    position: relative;
+    padding-bottom: 3px;
+    overflow: hidden;
+  }
+  .away-lane::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 3px;
+    border-bottom: 2px dashed var(--global-divider-color);
+  }
+  /* the track is as wide as the soldier and rests beyond the lane's left edge; one pass takes it beyond the right edge */
+  .away-track {
+    position: relative;
+    left: 0;
+    width: max-content;
+    transform: translateX(-100%);
+    animation: away-cross 30s linear infinite;
+  }
+  .away-soldier {
+    display: block;
+    overflow: visible;
+  }
+  .away-soldier path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .away-soldier .away-o,
+  .away-soldier .away-line {
+    stroke: #232a16;
+  }
+  .away-soldier .away-cloth {
+    stroke: #6f7f45;
+  }
+  .away-soldier .away-near {
+    stroke: #7d8f4e;
+  }
+  .away-soldier .away-far {
+    stroke: #586739;
+  }
+  .away-soldier .away-boot {
+    stroke: #37302a;
+  }
+  .away-soldier .away-sole {
+    stroke: #8a7a63;
+  }
+  .away-soldier .away-skin {
+    stroke: #e3b58d;
+  }
+  .away-soldier .away-skin-far {
+    stroke: #cfa07a;
+  }
+  .away-soldier .away-belt {
+    stroke: #37431f;
+    stroke-linecap: butt;
+  }
+  .away-soldier .away-face {
+    fill: #e3b58d;
+    stroke: #232a16;
+    stroke-width: 1;
+  }
+  .away-soldier .away-ink {
+    fill: #232a16;
+  }
+  .away-soldier .away-helmet {
+    fill: #4b5a2d;
+    stroke: #232a16;
+    stroke-width: 1;
+  }
+  .away-soldier .away-dark {
+    fill: #4b5a2d;
+  }
+  .away-soldier .away-spot {
+    fill: #37431f;
+  }
+  .away-soldier .away-tan {
+    fill: #a59a66;
+  }
+  .away-soldier .away-flag rect,
+  .away-soldier .away-flag circle {
+    fill: #e30a17;
+  }
+  .away-soldier .away-flag .away-white {
+    fill: #fff;
+  }
+  .away-soldier .away-shadow {
+    fill: rgba(0, 0, 0, 0.16);
+  }
+  @keyframes away-cross {
+    from {
       left: 0;
-      right: 0;
-      bottom: 3px;
-      border-bottom: 2px dashed var(--global-divider-color);
-    }
-    /* the track is as wide as the soldier and rests beyond the lane's left edge; one pass takes it beyond the right edge */
-    .away-track {
-      position: relative;
-      left: 0;
-      width: max-content;
       transform: translateX(-100%);
-      animation: away-cross 30s linear infinite;
     }
-    .away-wait .away-track {
+    to {
+      left: 100%;
+      transform: translateX(0);
+    }
+  }
+  /* no movement for visitors who ask for less motion: the soldier lies still at the left of its lane */
+  @media (prefers-reduced-motion: reduce) {
+    .away-track {
       animation: none;
+      left: 1rem;
+      transform: none;
     }
-    .away-soldier {
-      display: block;
-      overflow: visible;
+    .away-scene {
+      display: none;
     }
-    .away-soldier path {
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .away-soldier .away-o,
-    .away-soldier .away-line {
-      stroke: #232a16;
-    }
-    .away-soldier .away-cloth {
-      stroke: #6f7f45;
-    }
-    .away-soldier .away-near {
-      stroke: #7d8f4e;
-    }
-    .away-soldier .away-far {
-      stroke: #586739;
-    }
-    .away-soldier .away-boot {
-      stroke: #37302a;
-    }
-    .away-soldier .away-sole {
-      stroke: #8a7a63;
-    }
-    .away-soldier .away-skin {
-      stroke: #e3b58d;
-    }
-    .away-soldier .away-skin-far {
-      stroke: #cfa07a;
-    }
-    .away-soldier .away-belt {
-      stroke: #37431f;
-      stroke-linecap: butt;
-    }
-    .away-soldier .away-face {
-      fill: #e3b58d;
-      stroke: #232a16;
-      stroke-width: 1;
-    }
-    .away-soldier .away-ink {
-      fill: #232a16;
-    }
-    .away-soldier .away-helmet {
-      fill: #4b5a2d;
-      stroke: #232a16;
-      stroke-width: 1;
-    }
-    .away-soldier .away-dark {
-      fill: #4b5a2d;
-    }
-    .away-soldier .away-spot {
-      fill: #37431f;
-    }
-    .away-soldier .away-tan {
-      fill: #a59a66;
-    }
-    .away-soldier .away-flag rect,
-    .away-soldier .away-flag circle {
-      fill: #e30a17;
-    }
-    .away-soldier .away-flag .away-white {
-      fill: #fff;
-    }
-    .away-soldier .away-shadow {
-      fill: rgba(0, 0, 0, 0.16);
-    }
-    @keyframes away-open {
-      from {
-        opacity: 0;
-        transform: translateY(10px) scale(0.98);
-      }
-    }
-    @keyframes away-cross {
-      from {
-        left: 0;
-        transform: translateX(-100%);
-      }
-      to {
-        left: 100%;
-        transform: translateX(0);
-      }
-    }
-    /* no movement for visitors who ask for less motion: the soldier lies still at the left of its lane */
-    @media (prefers-reduced-motion: reduce) {
-      .away-popup-window,
-      .away-track {
-        animation: none;
-      }
-      .away-track {
-        left: 1rem;
-        transform: none;
-      }
-      .away-wait .away-track {
-        visibility: hidden;
-      }
-      .away-scene {
-        display: none;
-      }
-    }
-  </style>
-{% endif %}
+  }
+</style>
